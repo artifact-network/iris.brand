@@ -1,0 +1,18 @@
+stages: [test, deploy]
+
+include:
+  - project: artifact-network/commons/ci-templates
+    ref: v1.10
+    file:
+      - templates/secret-detection.yml
+      - templates/mirror-public.yml
+
+# The extension is built on a Mac (PowerPoint draws the backgrounds)
+# and committed: check that it is there and matches the sources.
+charter:
+  stage: test
+  image: alpine:3.20
+  script:
+    - test -f slides/build/_extensions/iRIS/_extension.yml
+    - cmp slides/charter.yml slides/build/_extensions/iRIS/charter/charter.yml
+    - cmp slides/_brand.yml slides/build/_extensions/iRIS/charter/_brand.yml
